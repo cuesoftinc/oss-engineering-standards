@@ -44,19 +44,17 @@ template.
 Run:
 
 ```bash
-python3 scripts/validate_catalog.py
-python3 -m unittest discover -s tests -v
-gh skill publish --dry-run
+make verify
 ```
 
 When changing the baseline tool, also exercise all four operations against a
 temporary git repository:
 
 ```bash
-python3 skills/cuelabs-engineering-standards/scripts/cuelabs_standard.py audit
-python3 skills/cuelabs-engineering-standards/scripts/cuelabs_standard.py plan
-python3 skills/cuelabs-engineering-standards/scripts/cuelabs_standard.py apply
-python3 skills/cuelabs-engineering-standards/scripts/cuelabs_standard.py verify
+make audit REPO=<temp-repository>
+make plan REPO=<temp-repository>
+make apply REPO=<temp-repository>
+make baseline-verify REPO=<temp-repository>
 ```
 
 Use Conventional Commits (`feat:`, `fix:`, `docs:`, `chore:`). At least one

@@ -99,11 +99,12 @@ Use $cuelabs-system-design to design this product's backend from its PRD.
 The primary skill also includes a dependency-free terminal tool:
 
 ```bash
-python3 skills/cuelabs-engineering-standards/scripts/cuelabs_standard.py \
-  audit --repo /path/to/repository
+make audit REPO=/path/to/repository
 ```
 
-Available operations are `init`, `audit`, `plan`, `apply`, and `verify`.
+Available operations are `init`, `audit`, `plan`, `apply`, and `verify`; each
+has a make target of the same name taking `REPO=<path>`, except `verify`, which
+is `make baseline-verify`.
 `init` starts a new product: it writes `.cuelabs/project.yaml` and a
 `docs/decisions.md` seeded with the product parameters to decide. `apply`
 copies only missing profile-managed files. Neither overwrites existing files
@@ -151,13 +152,13 @@ docs/                      Human-facing adoption and governance
 ## Validate
 
 ```bash
-python3 scripts/validate_catalog.py
-gh skill publish --dry-run
+make validate
+make publish-dry-run
 ```
 
-The first command is dependency-free and validates local structure, links,
-metadata, line limits, and evaluation coverage. The second runs GitHub's
-official Agent Skills and repository checks without publishing.
+`make validate` is dependency-free and validates local structure, links,
+metadata, line limits, and evaluation coverage. `make publish-dry-run` runs
+GitHub's official Agent Skills and repository checks without publishing.
 
 Run the baseline CLI regression suite with:
 
