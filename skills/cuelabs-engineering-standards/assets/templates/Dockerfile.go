@@ -1,6 +1,6 @@
 # Production Dockerfile for a Go service (build context = the service dir, e.g. api/common).
 # ---- build ----
-FROM golang:1.26-alpine AS builder
+FROM mirror.gcr.io/library/golang:1.26-alpine AS builder
 WORKDIR /app
 COPY go.mod go.sum ./
 RUN go mod download
@@ -9,7 +9,7 @@ COPY . .
 RUN CGO_ENABLED=0 go build -o app ./cmd/server
 
 # ---- runtime ----
-FROM alpine:3.20
+FROM mirror.gcr.io/library/alpine:3.20
 RUN apk add --no-cache ca-certificates && adduser -D -u 10001 appuser
 WORKDIR /app
 COPY --from=builder /app/app .
