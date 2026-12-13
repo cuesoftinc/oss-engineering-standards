@@ -27,6 +27,7 @@ decided; a parameter whose surface is `absent` or `planned` may read `n/a`.
 | P-14 | Discord channel | — | Proposed: `#{{product}}-lab`; must exist before copy ships |
 | P-15 | Lint extensions | — | |
 | P-16 | Mobile application ID | — | |
+| P-17 | Messaging | — | |
 
 ## Decisions
 
