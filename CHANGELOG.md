@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Removed
+
+- The web standard no longer points agent guidance at a root AGENTS.md.
+
 ## [2.7.0] - 2026-11-27
 
 ### Added

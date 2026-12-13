@@ -32,8 +32,7 @@ Values marked *(product decision)* are recorded in the product's
   `**/*.{ts,tsx,js,jsx,mjs,cjs}` (prettier hard-errors on zero-match patterns —
   never enumerate separate globs).
 - **`web/.gitignore` ignores `AGENTS.md`**: `next dev` (Next 16) writes
-  `web/AGENTS.md` on every run. It is generated, never committed; agent
-  guidance for the repository lives at the root, not in `web/`.
+  `web/AGENTS.md` on every run. It is generated and never committed.
 - **Server logging** — ONE byte-identical `web/src/instrumentation.ts` and
   `web/src/instrumentation.test.ts`, sourced from this skill's bundled
   [instrumentation.web.ts](../assets/templates/instrumentation.web.ts) and
