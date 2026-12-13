@@ -7,9 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [2.7.1] - 2026-12-13
+
+### Fixed
+
+- Dockerfile templates pull base images through the Docker Hub mirror (#202).
+
 ### Removed
 
-- The web standard no longer points agent guidance at a root AGENTS.md.
+- The web standard no longer points agent guidance at a root AGENTS.md (#203).
 
 ## [2.7.0] - 2026-11-27
 
