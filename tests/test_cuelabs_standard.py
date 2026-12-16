@@ -3,6 +3,7 @@ from __future__ import annotations
 import importlib.util
 import io
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -673,6 +674,28 @@ class StandardsCliTest(unittest.TestCase):
         )
 
         self.assertTrue(standard.is_git_worktree(self.repo))
+
+    def test_decisions_template_has_every_standard_parameter(self) -> None:
+        references = ROOT / "skills" / "cuelabs-engineering-standards" / "references"
+        template = (
+            ROOT
+            / "skills"
+            / "cuelabs-engineering-standards"
+            / "assets"
+            / "templates"
+            / "decisions.md"
+        )
+        params = set(
+            re.findall(
+                r"^\| (P-\d{2}) \|",
+                (references / "product-decisions.md").read_text(encoding="utf-8"),
+                re.MULTILINE,
+            )
+        )
+        template_text = template.read_text(encoding="utf-8")
+        missing = sorted(p for p in params if f"| {p} |" not in template_text)
+
+        self.assertEqual(missing, [], "P-nn missing from decisions template")
 
     def test_init_writes_valid_manifest_and_decisions_register(self) -> None:
         created = standard.initialize(
