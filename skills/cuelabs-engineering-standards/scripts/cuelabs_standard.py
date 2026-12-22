@@ -61,9 +61,17 @@ SEEDED_TEMPLATE_SOURCES = {"env.example", "gitbook-docs.yaml"}
 # fills from the manifest name.
 RENDERED_TEMPLATE_SOURCES = {"gitbook-docs.yaml"}
 
-# Product files every active CueLABS application carries but whose content is
-# its own, so the audit checks presence only.
-CUELABS_APPLICATION_REPOSITORY_FILES = ["service.datadog.yaml"]
+# Files the standard no longer allows at a repository root, with the reason
+# the audit gives. Datadog Software Catalog entries live in the organisation's
+# infrastructure repository.
+RETIRED_REPOSITORY_FILES = {
+    "service.datadog.yaml": (
+        "catalog entries live in the infrastructure repository; delete this file"
+    ),
+    "entity.datadog.yaml": (
+        "catalog entries live in the infrastructure repository; delete this file"
+    ),
+}
 
 PORTABLE_REPOSITORY_FILES = [
     "CODEOWNERS",
@@ -117,6 +125,7 @@ class Audit:
     drifted_shared_files: list[str]
     blocking_collisions: list[str]
     missing_repository_files: list[str]
+    retired_files: list[str]
 
     @property
     def conforming(self) -> bool:
@@ -127,6 +136,7 @@ class Audit:
             and not self.drifted_shared_files
             and not self.blocking_collisions
             and not self.missing_repository_files
+            and not self.retired_files
         )
 
 
@@ -846,8 +856,6 @@ def inspect(repo: Path) -> Audit:
             repository_specific.extend(PORTABLE_APPLICATION_FILES)
     if has_active_application(surfaces):
         repository_specific.append(".github/dependabot.yml")
-        if manifest.profile == "cuelabs":
-            repository_specific.extend(CUELABS_APPLICATION_REPOSITORY_FILES)
     missing_specific = sorted(
         path for path in repository_specific if not (repo / path).is_file()
     )
@@ -862,7 +870,16 @@ def inspect(repo: Path) -> Audit:
         drifted_shared_files=sorted(drifted_shared),
         blocking_collisions=sorted(collisions),
         missing_repository_files=missing_specific,
+        retired_files=retired_files(repo),
     )
+
+
+def retired_files(repo: Path) -> list[str]:
+    return [
+        f"{path}: {reason}"
+        for path, reason in RETIRED_REPOSITORY_FILES.items()
+        if (repo / path).exists()
+    ]
 
 
 def build_plan(audit: Audit) -> list[PlanStep]:
@@ -908,6 +925,13 @@ def build_plan(audit: Audit) -> list[PlanStep]:
             "manual",
             audit.drifted_shared_files,
             "Existing files differ from the canonical templates and are never overwritten automatically.",
+        )
+    if audit.retired_files:
+        add(
+            "Delete retired files",
+            "manual",
+            [entry.split(":", 1)[0] for entry in audit.retired_files],
+            "The standard no longer allows these files; each entry says where its content lives now.",
         )
     if audit.missing_shared_files:
         add(
@@ -967,6 +991,7 @@ def print_audit(audit: Audit, *, heading: str) -> None:
         ("Drifted shared files", audit.drifted_shared_files),
         ("Blocking collisions", audit.blocking_collisions),
         ("Missing repository-specific files", audit.missing_repository_files),
+        ("Retired files", audit.retired_files),
     )
     for title, paths in sections:
         print()
@@ -979,7 +1004,9 @@ def print_audit(audit: Audit, *, heading: str) -> None:
                     if title == "Missing repository-specific files"
                     else ""
                 )
-                print(f"- `{path}`{suffix}")
+                print(
+                    f"- {path}" if title == "Retired files" else f"- `{path}`{suffix}"
+                )
         else:
             print("- None")
 
