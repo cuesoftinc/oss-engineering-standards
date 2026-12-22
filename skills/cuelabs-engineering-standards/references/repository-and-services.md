@@ -66,10 +66,9 @@ extraction/decision work, and Go persists the result. In that shape:
 ## Community health & config (required root files)
 
 **These files must have parity across all CueLABS™ repos** — byte-identical,
-sourced from [`assets/templates/`](../assets/templates/). Only `README.md`, `CHANGELOG.md`,
-`.github/dependabot.yml` and `service.datadog.yaml` are repo-specific (repo
-overview, its own history, its own manifest scoping and its own service
-catalog entries). `.env.example` and `gitbook-docs.yaml` are seeded from their
+sourced from [`assets/templates/`](../assets/templates/). Only `README.md`, `CHANGELOG.md`
+and `.github/dependabot.yml` are repo-specific (repo overview, its own history
+and its own manifest scoping). `.env.example` and `gitbook-docs.yaml` are seeded from their
 templates and then hold product values. Everything else in the table below,
 including the compose-driven, mobile-ready `Makefile`, is identical across repos.
 
@@ -91,10 +90,15 @@ including the compose-driven, mobile-ready `Makefile`, is identical across repos
 | `web/src/instrumentation.ts` | Active web surface only: server `console` as JSON lines on stdout with `severity` and `message` on Cloud Run, filtered at `LOG_LEVEL`; with its test `web/src/instrumentation.test.ts` |
 | `.gitbook.yaml` | GitBook Git Sync for the space: `root: ./docs/`, `overview.md` as the readme, `SUMMARY.md` as the nav |
 | `gitbook-docs.yaml` | GitBook site-wide Git Sync: names the site and maps its one space (key = product slug, P-01) to the repository root. Seeded from the template; never change `key` afterwards, or GitBook creates a new space |
-| `service.datadog.yaml` | **Repo-specific.** Datadog service catalog (`apiVersion: v3`): one `kind: service` document per deployed service and one `kind: datastore` per datastore. Each carries `metadata.name` (`<product>-<component>`), `metadata.owner`, `metadata.tags` (`app:<product>`, `component:<name>`), `metadata.contacts`, `metadata.links` (repository at least) and `spec.lifecycle`, `spec.tier`, `spec.type` and `spec.languages` |
 | `.github/dependabot.yml` | **Scoped per manifest**, grouped per ecosystem |
 | `.github/PULL_REQUEST_TEMPLATE.md` | PR checklist |
 | `.github/ISSUE_TEMPLATE/` | bug_report, feature_request, config.yml |
+
+**Retired files.** A repository carries no `service.datadog.yaml` or
+`entity.datadog.yaml`. Datadog Software Catalog entries live in the
+organisation's infrastructure repository, which applies them and fails its own
+build when a deployed service has no entry. The audit flags either file at a
+repository root as a retired file to delete.
 
 **What's in `assets/templates/`:** ready-to-copy `LICENSE`, `CODEOWNERS`,
 `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `PULL_REQUEST_TEMPLATE.md`,

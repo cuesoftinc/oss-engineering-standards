@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Removed
+
+- The audit no longer requires a repo-specific `service.datadog.yaml`; Datadog Software Catalog entries live in the organisation's infrastructure repository, and the audit flags a root `service.datadog.yaml` or `entity.datadog.yaml` as a retired file to delete.
+
 ## [2.7.1] - 2026-12-13
 
 ### Fixed

@@ -100,7 +100,6 @@ class StandardsCliTest(unittest.TestCase):
         )
         (self.repo / ".github").mkdir(exist_ok=True)
         (self.repo / ".github" / "dependabot.yml").write_text("version: 2\n")
-        (self.repo / "service.datadog.yaml").write_text("apiVersion: v3\n")
 
         audit = standard.inspect(self.repo)
 
@@ -135,7 +134,6 @@ class StandardsCliTest(unittest.TestCase):
         (self.repo / "gitbook-docs.yaml").write_text("site:\n  title: Other\n")
         (self.repo / ".github").mkdir(exist_ok=True)
         (self.repo / ".github" / "dependabot.yml").write_text("version: 2\n")
-        (self.repo / "service.datadog.yaml").write_text("apiVersion: v3\n")
 
         audit = standard.inspect(self.repo)
 
@@ -152,7 +150,7 @@ class StandardsCliTest(unittest.TestCase):
         self.assertIn(".gitbook.yaml", audit.drifted_shared_files)
         self.assertFalse(audit.conforming)
 
-    def test_active_application_requires_datadog_service_definition(self) -> None:
+    def test_active_application_needs_no_datadog_catalog_file(self) -> None:
         self.write_manifest("  web: active\n")
         self.copy_required_templates(application=True)
         (self.repo / ".github").mkdir(exist_ok=True)
@@ -160,8 +158,36 @@ class StandardsCliTest(unittest.TestCase):
 
         audit = standard.inspect(self.repo)
 
-        self.assertIn("service.datadog.yaml", audit.missing_repository_files)
+        self.assertNotIn("service.datadog.yaml", audit.missing_repository_files)
+        self.assertEqual(audit.retired_files, [])
+        self.assertTrue(audit.conforming)
+
+    def test_root_datadog_catalog_file_is_flagged_for_deletion(self) -> None:
+        self.write_manifest("  web: active\n")
+        self.copy_required_templates(application=True)
+        (self.repo / ".github").mkdir(exist_ok=True)
+        (self.repo / ".github" / "dependabot.yml").write_text("version: 2\n")
+        (self.repo / "service.datadog.yaml").write_text("apiVersion: v3\n")
+        (self.repo / "entity.datadog.yaml").write_text("apiVersion: v3\n")
+
+        audit = standard.inspect(self.repo)
+        markdown = io.StringIO()
+        with redirect_stdout(markdown):
+            standard.print_audit(audit, heading="Audit")
+
+        reason = (
+            "catalog entries live in the infrastructure repository; delete this file"
+        )
+        self.assertEqual(
+            audit.retired_files,
+            [f"service.datadog.yaml: {reason}", f"entity.datadog.yaml: {reason}"],
+        )
         self.assertFalse(audit.conforming)
+        self.assertIn("## Retired files", markdown.getvalue())
+        self.assertIn(
+            ["service.datadog.yaml", "entity.datadog.yaml"],
+            [step.paths for step in standard.build_plan(audit)],
+        )
 
     def test_invalid_manifest_is_rejected(self) -> None:
         manifest = self.repo / ".cuelabs" / "project.yaml"
@@ -444,7 +470,6 @@ class StandardsCliTest(unittest.TestCase):
         )
         self.copy_required_templates(application=True)
         (self.repo / ".github" / "dependabot.yml").write_text("version: 2\n")
-        (self.repo / "service.datadog.yaml").write_text("apiVersion: v3\n")
 
         audit = standard.inspect(self.repo)
 
@@ -549,7 +574,6 @@ class StandardsCliTest(unittest.TestCase):
         self.write_manifest("  go-api: active\n")
         self.copy_required_templates(application=True)
         (self.repo / ".github" / "dependabot.yml").write_text("version: 2\n")
-        (self.repo / "service.datadog.yaml").write_text("apiVersion: v3\n")
 
         audit = standard.inspect(self.repo)
 
@@ -610,7 +634,6 @@ class StandardsCliTest(unittest.TestCase):
         self.copy_required_templates(application=True)
         (self.repo / ".github").mkdir(exist_ok=True)
         (self.repo / ".github" / "dependabot.yml").write_text("version: 2\n")
-        (self.repo / "service.datadog.yaml").write_text("apiVersion: v3\n")
         self.assertTrue(standard.inspect(self.repo).conforming)
 
         (self.repo / "web" / "src" / "instrumentation.ts").write_text("export {};\n")
@@ -632,7 +655,6 @@ class StandardsCliTest(unittest.TestCase):
         self.write_manifest("  backend:\n    go: active\n")
         self.copy_required_templates(application=True)
         (self.repo / ".github" / "dependabot.yml").write_text("version: 2\n")
-        (self.repo / "service.datadog.yaml").write_text("apiVersion: v3\n")
 
         audit = standard.inspect(self.repo)
 
@@ -643,7 +665,6 @@ class StandardsCliTest(unittest.TestCase):
         self.write_manifest("  web:\n    storefront: active\n")
         self.copy_required_templates(application=True)
         (self.repo / ".github" / "dependabot.yml").write_text("version: 2\n")
-        (self.repo / "service.datadog.yaml").write_text("apiVersion: v3\n")
 
         audit = standard.inspect(self.repo)
 
