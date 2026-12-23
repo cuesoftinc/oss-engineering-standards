@@ -35,6 +35,9 @@ CUELABS_TEMPLATE_TARGETS = {
     "ISSUE_TEMPLATE/bug_report.md": ".github/ISSUE_TEMPLATE/bug_report.md",
     "ISSUE_TEMPLATE/config.yml": ".github/ISSUE_TEMPLATE/config.yml",
     "ISSUE_TEMPLATE/feature_request.md": ".github/ISSUE_TEMPLATE/feature_request.md",
+    # The README checker and its tests, byte-identical in every repository.
+    "scripts/check-readme.mjs": "scripts/check-readme.mjs",
+    "scripts/check-readme.test.mjs": "scripts/check-readme.test.mjs",
 }
 
 CUELABS_APPLICATION_TEMPLATE_TARGETS = {

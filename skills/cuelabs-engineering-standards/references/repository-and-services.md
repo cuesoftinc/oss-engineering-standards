@@ -74,7 +74,7 @@ including the compose-driven, mobile-ready `Makefile`, is identical across repos
 
 | File | Purpose |
 |------|---------|
-| `README.md` | Overview, architecture diagram, repo structure, getting started, links |
+| `README.md` | Overview, architecture diagram, repo structure, getting started, links; checked by `scripts/check-readme.mjs` |
 | `CONTRIBUTING.md` | Fork/branch flow, Conventional Commits, review, layout |
 | `CODE_OF_CONDUCT.md` | Contributor Covenant 2.1 |
 | `SECURITY.md` | Private vulnerability reporting; secret-handling rules |
@@ -93,6 +93,26 @@ including the compose-driven, mobile-ready `Makefile`, is identical across repos
 | `.github/dependabot.yml` | **Scoped per manifest**, grouped per ecosystem |
 | `.github/PULL_REQUEST_TEMPLATE.md` | PR checklist |
 | `.github/ISSUE_TEMPLATE/` | bug_report, feature_request, config.yml |
+| `scripts/check-readme.mjs` | Holds `README.md` to the README standard below; with its test `scripts/check-readme.test.mjs` |
+
+**README standard.** The root `README.md` opens with the product name as its
+only level-1 heading and a description, then has exactly these level-2
+sections, in order: Overview, Architecture, Repository structure, Getting
+started, Documentation, Contributing, Security, License. Architecture holds a
+diagram (a mermaid block or an image); Repository structure lists paths in a
+code-block tree or a `| path | contents |` table; Getting started opens with
+`### Prerequisites` and shows its commands in a code block; Documentation,
+Contributing, Security and License link `docs/`, `CONTRIBUTING.md` with
+`CODE_OF_CONDUCT.md`, `SECURITY.md` and `LICENSE` instead of repeating them. No
+status, roadmap or changelog headings: plans live in `docs/`, history in
+`CHANGELOG.md`. `node scripts/check-readme.mjs` (dependency-free, exits 3) fails
+on any of that, and so the README cannot drift silently: every listed path,
+relative link, `cd` directory, `make` target and package script it names must
+exist (a path not built yet is marked "planned"), every Node, Go or Python
+version it states must agree with a `.nvmrc`, `go.mod`, `.python-version` or
+Dockerfile base image in the repository, and it may hold no secret values or
+unfilled `{{placeholders}}`. Run it in CI beside the other checks;
+`node --test scripts/check-readme.test.mjs` runs its tests.
 
 **Retired files.** A repository carries no `service.datadog.yaml` or
 `entity.datadog.yaml`. Datadog Software Catalog entries live in the
@@ -104,6 +124,8 @@ repository root as a retired file to delete.
 `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, `PULL_REQUEST_TEMPLATE.md`,
 `ISSUE_TEMPLATE/*`, `Makefile`, a `dependabot.example.yml`, an `env.example`,
 `prettierignore.web`, `instrumentation.web.ts`, `instrumentation.web.test.ts`,
+`scripts/check-readme.mjs` with `scripts/check-readme.test.mjs` (copied to the
+same paths),
 Docker templates (`Dockerfile.go`, `Dockerfile.web`, `Dockerfile.python`,
 `Dockerfile.node`, `docker-compose.example.yml`, per-context `dockerignore.*`),
 the standard-form

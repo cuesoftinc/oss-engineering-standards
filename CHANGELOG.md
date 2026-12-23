@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- `scripts/check-readme.mjs` and its test, a shared template every CueLABS repository carries: it holds `README.md` to the section list and order, and fails when the README names a path, link, `make` target, package script or runtime version that the repository does not have. The audit reports it missing or drifted like any other shared file.
+
 ### Removed
 
 - The audit no longer requires a repo-specific `service.datadog.yaml`; Datadog Software Catalog entries live in the organisation's infrastructure repository, and the audit flags a root `service.datadog.yaml` or `entity.datadog.yaml` as a retired file to delete.

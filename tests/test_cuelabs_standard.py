@@ -644,6 +644,38 @@ class StandardsCliTest(unittest.TestCase):
         self.assertIn("web/src/instrumentation.test.ts", audit.missing_shared_files)
         self.assertFalse(audit.conforming)
 
+    def test_every_cuelabs_repository_carries_the_readme_checker(self) -> None:
+        self.write_manifest("  web: absent\n")
+        self.copy_required_templates(application=False)
+        self.assertTrue(standard.inspect(self.repo).conforming)
+
+        (self.repo / "scripts" / "check-readme.mjs").write_text("// local\n")
+        (self.repo / "scripts" / "check-readme.test.mjs").unlink()
+        audit = standard.inspect(self.repo)
+
+        self.assertIn("scripts/check-readme.mjs", audit.drifted_shared_files)
+        self.assertIn("scripts/check-readme.test.mjs", audit.missing_shared_files)
+        self.assertFalse(audit.conforming)
+
+        (self.repo / "scripts" / "check-readme.mjs").unlink()
+        standard.apply_missing(self.repo)
+        self.assertEqual(
+            (self.repo / "scripts" / "check-readme.mjs").read_bytes(),
+            (standard.TEMPLATE_ROOT / "scripts" / "check-readme.mjs").read_bytes(),
+        )
+
+    def test_readme_checker_tests_pass(self) -> None:
+        node = shutil.which("node")
+        if node is None:
+            self.skipTest("node is not installed")
+        result = subprocess.run(
+            [node, "--test", str(standard.TEMPLATE_ROOT / "scripts" / "check-readme.test.mjs")],
+            capture_output=True,
+            text=True,
+            timeout=300,
+        )
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
     def test_backend_only_product_needs_no_web_logging_files(self) -> None:
         targets = standard.required_targets(
             "cuelabs", {"web": "absent", "go-api": "active"}
