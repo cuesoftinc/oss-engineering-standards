@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Added
 
+- `references/sign-in.md`: the sign-in rules every product follows (session length, server-side sign-out, HttpOnly session cookies, sign-in code limits, shared rate limits, return URLs, signing keys, audit events, test modes), the differences that are allowed and why, and five conformance tests by name.
+
 - `scripts/check-readme.mjs` and its test, a shared template every CueLABS repository carries: it holds `README.md` to the section list and order, and fails when the README names a path, link, `make` target, package script or runtime version that the repository does not have. The audit reports it missing or drifted like any other shared file.
 
 ### Removed
@@ -309,8 +311,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 - `templates/Dockerfile.python`, per-context `templates/dockerignore.{go,web,python}`,
   `templates/env.example`, standard-form Helm chart skeleton (`templates/helm/`),
   and cluster-agnostic terraform (`templates/terraform/`).
-- Port convention (`api/common`=8080, `web`=3000, additional APIs increment from
-  8081) and a per-language file & folder naming standard in `SKILL.md`.
+- Port convention (`api/common`=8080, `web`=3000, additional APIs increment from 8081) and a per-language file & folder naming standard in `SKILL.md`.
 - `SKILL.md`: the CueLABS repository standard plus bootstrap and standardize
   procedures for coding agents.
 - `templates/`: canonical community-health and config templates (LICENSE,
@@ -390,7 +391,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 - `SKILL.md`: retired-system references scrubbed to current-system voice
   throughout (#103).
-
 
 - Refined the production service-structure guidance (singular Go packages,
   FastAPI `lifespan`, web `src/` + route conventions) and synced the `Makefile`,

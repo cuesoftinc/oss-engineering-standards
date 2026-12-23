@@ -43,6 +43,8 @@ to change, fix, bootstrap, or standardize the repository.
 - Read [references/product-decisions.md](references/product-decisions.md)
   when bootstrapping a product or auditing whether its per-product values
   (slug, default theme, ports, data store, and so on) are recorded.
+- Read [references/sign-in.md](references/sign-in.md) when building, auditing, or
+  changing how a product signs people in, keeps sessions, or signs them out.
 - Read [references/qa-and-orchestration.md](references/qa-and-orchestration.md)
   when coordinating multiple repositories or closing a QA/merge loop.
 - Read [references/recommended-versions.md](references/recommended-versions.md)
@@ -85,6 +87,7 @@ unless the task actually touches that surface.
    ```
 
    Use `--format json` when another tool will consume the result.
+
 5. Separate findings into:
    - portable base-standard failures;
    - CueLABS-profile failures;
