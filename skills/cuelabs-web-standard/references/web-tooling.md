@@ -133,12 +133,10 @@ Values marked *(product decision)* are recorded in the product's
   stays for fills, borders, icons ≥3:1, and AA-large stats).
   White-on-critical text uses an explicit `--on-crit` token, never raw
   #FFFFFF (brand-mandated surfaces exempt). Fixed-light locales (gradient
-  CTA bands, public status pages) pin `data-theme="light"` in code and the
-  Light mode on the canvas frame. Lock shape: an e2e recomputing every
+  CTA bands, public status pages) pin `data-theme="light"` in code. Lock shape: an e2e recomputing every
   recipe pair from the SERVED CSS in both themes asserting ≥4.5:1, plus a
   rendered sweep with walk-up backdrop compositing on the densest chip
-  surface. Figma carries the same `-text` variables (same collection, both
-  modes) bound to chip/pill/nav text fills.
+  surface.
   **SEO plumbing canon**: every product ships `app/sitemap.ts` (public
   routes only — never dashboard/auth), `app/robots.ts` (disallow /dashboard
   + /api, sitemap ref), `metadataBase` + `alternates.canonical: "./"` in the

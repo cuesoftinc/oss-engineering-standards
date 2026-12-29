@@ -23,9 +23,9 @@ design, web, and future phases):
   who owns which items, endgame owner), honor it, and delete it before
   the PR. Never assume a "killed" twin is dead — verify via
   processes/mtimes before taking over its endgame.
-- **Durable-state-first** — git branches/PRs, Figma files, and docs are
+- **Durable-state-first** — git branches/PRs, prototypes, and docs are
   the real state; agent transcripts are disposable. Agents must design
-  work so any successor can resume from the canvas/tree alone: verify
+  work so any successor can resume from the tree alone: verify
   `git branch --show-current` before every commit (trees are shared),
   stage explicitly by path, prefer many small commits/calls, use detached
   worktrees when touching a repo another agent holds. **Branch fresh,
@@ -52,7 +52,7 @@ design, web, and future phases):
   the artifact itself (per-finding ledger), never against the fixer's
   claim; loops converge at clean or nits-only. Lenses by phase: design =
   completeness/content/polish (+ prototype graph BFS); web =
-  Figma-fidelity (screenshot + token/geometry vs the Figma files) +
+  design-fidelity (screenshot + token/geometry vs the agreed prototype) +
   functional (unit/integration/e2e journeys mirroring `design.md`'s
   prototype journeys).
 - **Merge gates** — an implementation PR merges only when: CI fully green
@@ -66,8 +66,8 @@ design, web, and future phases):
   product is never closed as a spot fix: before the round ends, every
   sibling product is swept for the same class (same construction or the
   analogous surface) and each gets an explicit fix or a recorded clean
-  verdict with evidence. Docs and Figma masters are updated in the same
-  round as the code fix — the three never diverge for longer than one PR
+  verdict with evidence. Docs and the component library are updated in the
+  same round as the code fix, so they never diverge for longer than one PR
   cycle.
 - **Checkout & push discipline** — agent lane work NEVER happens in a
   repo's main checkout: lanes always use detached worktrees; the main

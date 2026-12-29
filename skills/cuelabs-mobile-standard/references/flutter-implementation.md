@@ -4,7 +4,7 @@
 
 - Toolchain, architecture, state, navigation, and data
 - Mock-first development and interaction-integrity locks
-- Cross-platform parity and canvas-first delivery
+- Cross-platform parity and prototype-first delivery
 - Design system, quality, flavors, and platform floors
 - Safe areas, build hygiene, E2E, quarantine, and authentication
 
@@ -88,7 +88,7 @@ of it.
   rules are chrome-scoped, never page-scoped. A mobile chrome ruling extends
   to web exactly where web renders the same chrome component and stops at
   platform-idiom boundaries. (2) CANON-FACT SWEEPS — when a product-fact
-  changes, sweep ALL clients + docs + canvas text + copy-locking tests +
+  changes, sweep ALL clients + docs + prototype text + copy-locking tests +
   metadata (page meta, PWA manifest, OG image + alt) + brand-asset
   GENERATOR scripts; taglines encoding product mechanics get validated
   against the ratified contract at write time. (3) PARITY SCOPE — `pages.md`
@@ -100,7 +100,7 @@ of it.
   null, never reject past the boundary); a signed-in user never sees the
   auth screen. (5) DANGER LADDER — the row rung is a first-class
   quiet-danger Button kind; the armed rung's typed-confirm token is
-  product-ratified; a Figma kind-axis addition creates a
+  product-ratified; a new kind on a shared component creates a
   due-on-first-use obligation for every sibling platform.
   (6) ENTITY REFERENCES — every avatar/username on a social surface
   navigates to its canonical page platform-idiomatically; new
@@ -112,18 +112,17 @@ of it.
   but not conversion. (8) CROSS-CLIENT CONSTANTS (advisory ranges, QC
   tables) live in ONE canonical doc listing that every client asserts
   against in tests — no per-client drift.
-- **Canvas-first rule**: NO screen ships without a Figma frame — a
-  frameless screen is either DESIGNED FIRST (frames ratified, then
-  implemented) or DROPPED if unnecessary to the ratified flow. "Restyled
-  legacy" without a frame is how off-canon visuals survive QA: convergence
-  passes can only pixel-judge what the canvas holds, so docs-only screens
-  escape visual parity.
+- **Prototype-first rule**: NO new screen ships without an agreed working
+  prototype — a screen without one is either DESIGNED FIRST (prototype agreed,
+  then implemented) or DROPPED if unnecessary to the ratified flow. "Restyled
+  legacy" without a prototype is how off-canon visuals survive QA: convergence
+  passes can only judge a screen against something that shows it.
 - **Design system**: Material 3 + one ThemeExtension per token group,
-  GENERATED from the product's Figma variables (tokens JSON in-repo is
-  the reviewed artifact; Dart output never hand-edited); light+dark
+  GENERATED from the product's tokens (tokens JSON in-repo is
+  the master and the reviewed artifact; Dart output never hand-edited); light+dark
   from the same token set; fonts bundled (no runtime fetching). One
-  module per Figma component set, constructor params mirror the
-  variant axes (the web component canon carried over) — each set
+  module per component, constructor params mirror the
+  variant axes (the web component canon carried over) — each component
   golden-tested.
 - **Quality**: very_good_analysis (+ riverpod_lint), strict casts/
   inference/raw-types; tests mirror lib/src (unit = ViewModels/repos/

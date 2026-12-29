@@ -135,8 +135,7 @@ deep-dive sections slot between the fixed ones):
 - `deployment.md`: Topology · Provisioning (IaC) · CI/CD (deploy on merge to `main`)
   · Runtime contract (sizing/domains/rollback) · Not in this phase.
 - `design.md`: Principles · Foundations (incl. the shared block) · Components ·
-  MI catalog · Accessibility & motion · Platform parity · Prototype journeys ·
-  Figma Style Guide.
+  MI catalog · Accessibility & motion · Platform parity · Prototype journeys.
 - `pages.md`: Part A home · Part B dashboard · Part C mobile · feature
   register delta. `features.md`: Phase tables (ID/unit/delivers/refs/deps) +
   cross-phase units. `flows/*`: numbered contract sections ending in

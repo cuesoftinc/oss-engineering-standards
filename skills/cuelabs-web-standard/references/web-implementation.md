@@ -22,10 +22,10 @@ engineering skill's `product-decisions.md`.
   `:root` / dark `[data-theme="dark"]` (honoring `prefers-color-scheme` with
   manual override), spacing 4–64, radii, durations + easings, z-index layers,
   the series palette where the product has one, and on-accent/on-brand inks.
-  **No raw hex in components** — the same rule as Figma; documented
+  **No raw hex in components**; documented
   exceptions carry a code comment.
-- **Components** — `web/src/components/ui/<Name>.tsx`: one module per Figma
-  component set, named exactly as the set (PascalCase); props mirror the
+- **Components** — `web/src/components/ui/<Name>.tsx`: one module per
+  component, PascalCase; props carry the
   variant axes (`kind`/`size`/`state`/…); `design.md`'s microinteractions
   are implemented with duration/easing tokens and `prefers-reduced-motion`
   fallbacks; every component is unit-tested.
@@ -86,7 +86,7 @@ engineering skill's `product-decisions.md`.
     boundingBox is inside the viewport at 1440 and 390, plus a SHORT
     viewport (~1440×700) for bottom-anchored pickers. ANATOMY: a new
     floating panel's internals (padding, section separation, header/grid
-    spacing) are pixel-verified against its Figma master before merge —
+    spacing) are checked against the agreed prototype before merge —
     behavior checks alone miss cramped, edge-flush padding. GOTCHA
     (Enter-commit focus-restore): committing a layer's value via Enter must
     not restore focus to the trigger in a way that immediately reopens the
@@ -97,18 +97,18 @@ engineering skill's `product-decisions.md`.
     modal body exempts them from clipping) and render as proper padded
     height-capped layers.
   - **Dashboard mid-band balance**: two-column overview bands bottom-align
-    per the frame — flexible plot/list heights with min-height floors
+    — flexible plot/list heights with min-height floors
     absorb the delta; a shorter column never leaves a dead whitespace strip
     under it.
   - **Danger-affordance ladder**: destructive row-level actions render as
     QUIET danger text links — a `Button` `kind="quiet-danger"` (danger text
-    on quiet chrome, mirrored by a "Button (quiet-danger)" Figma variant);
+    on quiet chrome);
     filled danger buttons are reserved for armed/confirm surfaces;
     account/data-destroying confirms are TYPED (the product ratifies the
     confirm token, e.g. the org name) with an "Export everything first"
     escape hatch and grace-period semantics where ratified. Products without
     the kind add it before shipping a row-level destructive action.
-  - **Chart construction**: bespoke charts follow their Figma master's axis
+  - **Chart construction**: bespoke charts share one axis
     construction — dedicated y-axis column with a nice-scale tick ladder
     (1/2/2.5/5×10^k), unit/currency-aware compact labels, token-bound
     gridlines, zero baseline where mastered; DATA HONESTY: never fabricate
@@ -122,15 +122,15 @@ engineering skill's `product-decisions.md`.
     literal dashes with data-hiding gaps. Never combine the two on one
     element; stretched-fill series fade in instead, and e2e pins the
     stretched polyline dash-free.
-  - **Landing type fidelity**: web type binds the product's Figma FAMILY —
+  - **Landing type fidelity**: web type binds the product's own FAMILY —
     the family loads via `next/font` (variable, real 400/600/700), never
     left to the OS system stack (a system fallback renders visibly heavier
     and wider, which reads as a font-weight bug when the family is the real
     cause); ramp letter-spacing lives in the theme's text tokens
     (Title/24 −0.25px, Display/32 −0.5px etc.), never inline per-element.
     Fleet smoothing pair: `-webkit-font-smoothing: antialiased` +
-    `-moz-osx-font-smoothing: grayscale` (grayscale AA is how Figma
-    rasterizes; `auto` reads heavier than the canvas) — via a globals
+    `-moz-osx-font-smoothing: grayscale` (`auto` reads
+    heavier) — via a globals
     `body` rule or Tailwind `antialiased` on `<html>`, both blessed.
     Each home.spec carries a per-role TYPE-CONTRACT e2e (computed
     family/weight/size/line-height/letter-spacing per landing role).
@@ -197,8 +197,8 @@ engineering skill's `product-decisions.md`.
   implement the documented API surface the web needs (paths, snake_case
   error codes, and taxonomies from api.md/openapi.yaml), backed by a seeded
   in-memory store with full CRUD (dev-persistent via a module singleton).
-  Seed data reproduces the docs/Figma mock narratives so the app boots
-  looking like the designs; contract types are shared with models.
+  Seed data reproduces the docs' mock narratives so the app boots
+  looking like the agreed designs; contract types are shared with models.
 - **Tests** — Vitest + Testing Library for unit/integration (components,
   controllers, mock handlers); Playwright e2e mirrors `design.md`'s
   prototype journeys, run in TEST_MODE against the mock server. Both wire
@@ -215,20 +215,20 @@ engineering skill's `product-decisions.md`.
   referenced the removed content so the docs describe only the current
   system (the quarantine guardrails, eslint boundary rules +
   check-boundaries, stay in place to police future quarantines).
-- **Component reuse policy**, pixel-fidelity to the Figma files wins: all
+- **Component reuse policy**, the product's own look wins: all
   **visual** components are built in-house from the token layer, no styled
   component kits in new code (no new MUI, no shadcn/DaisyUI skins) and no
-  chart libraries (charts are bespoke SVG built to the Figma chart specs).
+  chart libraries (charts are bespoke SVG built to the chart rules above).
   Reuse is allowed only where it is invisible: headless behavior primitives
   (Radix/Base UI class, dialog, popover, select, tabs, switch, checkbox,
   tooltip, accordion semantics with focus traps, keyboard nav, ARIA),
   positioning engines (Floating UI), **lucide-react** (the design system's
   own icon set, matches by construction; brand glyphs as local SVGs), and
   math/format utilities (d3-scale, date-fns, clsx). Fidelity is verified
-  against the Figma files in the stage QA loops (screenshot comparison +
+  against the agreed prototype in the stage QA loops (screenshot comparison +
   token/geometry checks).
 - **Process** — stages W0 foundations → W1 components → W2 home → W3
   dashboards, one PR per stage per repo; conventional commits; a stage
   closes only after its QA loop evaluates the implementation against the
-  Figma files (tokens, geometry, states, interactions). Docs + this
+  agreed prototype (tokens, geometry, states, interactions). Docs + this
   standard are updated with every deviation.

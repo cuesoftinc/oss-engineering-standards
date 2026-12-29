@@ -46,15 +46,15 @@ the engineering skill's `product-decisions.md`.
     product reads **`#<product>-lab`** — the product's real channel on the
     CueLABS™ server. Channel names are never invented: a new product's
     channel must exist before its copy ships.
-- **Brand mark**: every text occurrence of the CueLABS™ name, docs, Figma
-  canvases, UI copy, marketing prose, AND link labels/anchor text (the footer
+- **Brand mark**: every text occurrence of the CueLABS™ name, docs,
+  UI copy, marketing prose, AND link labels/anchor text (the footer
   Community column link reads "CueLABS™"), is written **CueLABS™**
   (trademark symbol). The ONLY exemption is literal URLs/hostnames
   (`https://cuelabs.cuesoft.io`). **Brand copy**: the product attribution
   line reads "An open-source product by CueLABS™" — never
   "by Cuesoft CueLABS™" (the legal bar already establishes CueLABS™ as
   a Cuesoft Inc. division). The compound **"open-source" is always
-  hyphenated** in UI copy, docs, and canvases (URLs/slugs keep their
+  hyphenated** in UI copy and docs (URLs/slugs keep their
   own spelling).
   - *Legal* (3): Privacy `https://privacy.cuesoft.io` · Terms
     `https://terms.cuesoft.io` · Status `https://status.cuesoft.io`.
@@ -80,8 +80,7 @@ the engineering skill's `product-decisions.md`.
   **star badge**, fleet construction: GitHubMark(14) + star glyph(12) +
   "Star" label + live count fetched client-side from the repo's
   `stargazers_count`, cached; TEST_MODE or fetch failure → neutral "Star"
-  with no number, counts are NEVER hardcoded, and Figma canvases show the
-  neutral badge, plus the ThemeToggle control, a "Sign in" **text link**,
+  with no number, counts are NEVER hardcoded, plus the ThemeToggle control, a "Sign in" **text link**,
   and the "Try Cloud" **primary CTA** (`/signin`). **Mobile**: below `md`
   the bar keeps the **Try Cloud primary CTA visible beside the hamburger**
   (the conversion CTA never hides); the text links collapse into a
@@ -109,7 +108,7 @@ the engineering skill's `product-decisions.md`.
 - **Links are real** — every external href must return HTTP 200
   (`curl -sIL`) when introduced; Playwright asserts the canonical hrefs
   on the marketing nav/footer and the theme toggle on both surfaces, so
-  drift fails CI. Figma footer/nav masters carry the same inventory.
+  drift fails CI.
   This includes URLs inside seed/mock data and defaults that render as
   clickable links (EmptyState docsHref, demo targets): invented hostnames
   like `docs.<product>.cuesoft.io` are placeholders that ship 404s — point
