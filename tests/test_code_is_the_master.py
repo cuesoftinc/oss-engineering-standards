@@ -11,7 +11,7 @@ WAYS_IN = re.compile(
     r"figma\.com|FIGMA_TOKEN|plugin api|use_figma|get_design_context",
     re.IGNORECASE,
 )
-FIGMA = re.compile(r"\bfigma(?!-)", re.IGNORECASE)
+FIGMA = re.compile(r"\bfigma", re.IGNORECASE)
 
 
 def faults(files: dict[str, str]) -> list[str]:
@@ -37,7 +37,7 @@ class CodeIsTheMasterTest(unittest.TestCase):
         self.assertEqual(faults(files), [])
 
     def test_the_check_sees_each_fault(self) -> None:
-        self.assertEqual(len(faults({"a.md": "Match the Figma frame."})), 1)
+        self.assertEqual(len(faults({"a.md": "Figma-to-web work."})), 1)
         self.assertEqual(
             len(faults({"a.md": "The code is the master. Set FIGMA_TOKEN."})), 1
         )
