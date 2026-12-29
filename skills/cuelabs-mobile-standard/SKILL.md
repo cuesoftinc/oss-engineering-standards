@@ -25,7 +25,7 @@ tests, mobile workflows, or mobile architecture.
    core layers.
 4. Preserve abstract repositories and environment-specific provider overrides.
    Keep remote APIs and fakes behind the same interfaces.
-5. Implement screens only when a corresponding agreed prototype and flow exist.
+5. Implement a new screen only when an agreed prototype and flow exist for it.
 6. Use shared design-system primitives for recurring interaction patterns.
 7. Update code generation outputs, tests, and documentation together.
 8. Run formatting, codegen-fresh checks, analysis, unit/widget tests, relevant
@@ -43,7 +43,7 @@ tests, mobile workflows, or mobile architecture.
   tolerances to hide the difference.
 - Do not use screen-local state invalidation when a domain mutation affects
   sibling surfaces.
-- Do not ship a mobile screen without an agreed prototype.
+- Do not ship a new mobile screen without an agreed prototype.
 
 ## Result format
 

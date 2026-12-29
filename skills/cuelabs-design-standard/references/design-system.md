@@ -41,7 +41,8 @@ How each product's component library is built, in code:
   line up use tabular numerals (`tnum`); the MI/motion notes and
   **[Decided]** mappings that apply to a component are in `design.md`.
 - **Content** — photography must be licensed, with its attribution kept in the
-  repository; screens assemble from library components **only**.
+  repository and shown where the licence asks for it; screens assemble from
+  library components **only**.
 - **Copy hygiene** — screens and prototypes carry **product copy only**; spec
   annotations (MI references, requirement IDs, implementation notes) belong
   in the docs, never on the screen.
@@ -51,8 +52,9 @@ How each product's component library is built, in code:
   permitted lines are "self-hosting is free forever" / "cloud pricing
   announced at GA"), no invented SLAs or research statistics, and no
   implied customer endorsements. Product claims are framed as
-  targets/capabilities ("we target ±2 cm"), demo data is clearly synthetic,
-  and license claims match the repo `LICENSE` (CueLABS™ products: MIT).
+  capabilities ("estimates measurements from a photo"), with no accuracy
+  figure, demo data is clearly synthetic, and license claims match the repo
+  `LICENSE` (CueLABS™ products: MIT).
   GitHub badges render as glyph + "Star" with **no count**.
 - **Screen states** — every data-driven screen ships its **default,
   empty and loading** states: empty uses the `EmptyState` component with real

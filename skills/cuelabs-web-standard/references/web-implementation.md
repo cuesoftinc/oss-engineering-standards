@@ -22,7 +22,7 @@ engineering skill's `product-decisions.md`.
   `:root` / dark `[data-theme="dark"]` (honoring `prefers-color-scheme` with
   manual override), spacing 4–64, radii, durations + easings, z-index layers,
   the series palette where the product has one, and on-accent/on-brand inks.
-  **No raw hex in components** ; documented
+  **No raw hex in components**; documented
   exceptions carry a code comment.
 - **Components** — `web/src/components/ui/<Name>.tsx`: one module per
   component, PascalCase; props carry the
