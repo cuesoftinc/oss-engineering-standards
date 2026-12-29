@@ -15,7 +15,7 @@ GitHub Copilot, Claude Code, and other clients supported by GitHub CLI.
 | `cuelabs-web-standard` | Next.js, React, TEST_MODE, components, accessibility, performance, SEO, and marketing parity |
 | `cuelabs-mobile-standard` | Flutter architecture, Riverpod, fakes, flavors, goldens, platform builds, and mobile parity |
 | `cuelabs-delivery-standard` | GitHub Actions, containers, Helm, Terraform, telemetry, releases, and deployment readiness |
-| `cuelabs-design-standard` | Figma variables, design systems, components, prototypes, accessibility, and visual QA |
+| `cuelabs-design-standard` | Design tokens, design systems, components, prototypes, accessibility, and visual QA |
 | `cuelabs-system-design` | System designs from a PRD, a repository, or a description: services, communication, data ownership, and a diagram page with Excalidraw and Mermaid copy buttons |
 
 The repository root intentionally has no `SKILL.md`. Installable skills live

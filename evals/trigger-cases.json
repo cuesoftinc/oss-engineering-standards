@@ -64,7 +64,7 @@
     ],
     "cuelabs-web-standard": [
       {
-        "prompt": "Implement this Figma dashboard in the CueLABS Next.js app.",
+        "prompt": "Implement this agreed dashboard prototype in the CueLABS Next.js app.",
         "expect": "trigger"
       },
       {
@@ -150,7 +150,7 @@
     ],
     "cuelabs-design-standard": [
       {
-        "prompt": "Audit the CueLABS Figma component library and token modes.",
+        "prompt": "Audit the CueLABS component library and token modes.",
         "expect": "trigger"
       },
       {

@@ -1,6 +1,6 @@
 ---
 name: cuelabs-web-standard
-description: Build, audit, or standardize CueLABS web applications and marketing sites. Use for Next.js and React architecture, design tokens, component libraries, TEST_MODE, mock APIs, routes, accessibility, performance, SEO, marketing navigation and footer parity, or Figma-to-web implementation.
+description: Build, audit, or standardize CueLABS web applications and marketing sites. Use for Next.js and React architecture, design tokens, component libraries, TEST_MODE, mock APIs, routes, accessibility, performance, SEO, marketing navigation and footer parity, or prototype-to-web implementation.
 ---
 
 # CueLABS Web Standard

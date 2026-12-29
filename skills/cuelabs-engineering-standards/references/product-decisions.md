@@ -26,7 +26,7 @@ when the surface becomes `active`.
 | P-01 | Product slug (`<product>`) | Lowercase `[a-z0-9-]`, equal to the manifest `name`, the GitHub repo name, and the GitBook space | URLs, storage keys, image names, Discord channel |
 | P-02 | Display name (`<Product>`) | Title-case brand name | Doc H1s, legal bar, metadata |
 | P-03 | Marketing product slot | One short label naming the main audience or offering; must be a landing anchor, never an app route | Web marketing nav and footer |
-| P-04 | Default theme | `light` or `dark` (what renders when the `<product>.theme` key is absent) | Web `ThemeProvider`, mobile theme, Figma default mode |
+| P-04 | Default theme | `light` or `dark` (what renders when the `<product>.theme` key is absent) | Web `ThemeProvider`, mobile theme |
 | P-05 | Playwright port (`PW_PORT` default) | 3100–3399, not used by any sibling product | Web e2e |
 | P-06 | Settings IA | `tabs` (route-backed, default) or `hub` | Web and mobile settings |
 | P-07 | Date idiom per surface class | `absolute`, `relative`, or `utc-absolute` for each surface class the product has | Web, mobile, `design.md` |

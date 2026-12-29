@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+
+- Figma is not used: the code is the master (a product's tokens and component library), and a new design is agreed as a working prototype before it is built. The design, web, mobile and engineering skills no longer send anyone to a Figma file; `figma-and-design.md` is now `design-system.md`, and a test holds it.
+
 ### Added
 
 - `references/sign-in.md`: the sign-in rules every product follows (session length, server-side sign-out, HttpOnly session cookies, sign-in code limits, shared rate limits, return URLs, signing keys, audit events, test modes), the differences that are allowed and why, and five conformance tests by name.
